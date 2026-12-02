@@ -9,7 +9,7 @@ theme:
   language: zh
   custom_dir: overrides
   font: false
-  favicon: assets/tau-blue.png
+  favicon: assets/home-tau.svg
   icon:
     repo: fontawesome/brands/github
   features:

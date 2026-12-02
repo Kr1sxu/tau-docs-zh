@@ -10,6 +10,7 @@
     {% include "partials/figures/" ~ file ~ ".svg" %}
   </div>
   {% if size == "wide" %}<span class="sketch-pan-hint">横向滑动可查看全图</span>{% endif %}
+  {% if caller is defined %}{{ caller() }}{% endif %}
 </figure>
 {% endmacro %}
 <section class="figure-gallery" id="figures" aria-labelledby="figures-title">
@@ -33,9 +34,33 @@
     {{ sketch(6, "frontend", "前端怎样呈现事件",
       "左边是会话发出的事件，右边是屏幕上的文字和工具状态。前端决定每个事件怎么显示。",
       "构建自己的前端", "internals/custom-frontend/", "paired") }}
-    {{ sketch(7, "reading-route", "从七个文件读懂 Tau",
+    {% call sketch(7, "reading-route", "从七个文件读懂 Tau",
       "沿路线从左到右，依次读事件、模型适配、工具、循环、运行时、会话存储和真实工具。圆点越大，文件越长。",
-      "查看官网源码阅读顺序", "https://twotimespi.dev/#syllabus", "wide") }}
+      "按顺序阅读本书", "#reading-order", "wide") %}
+      <table class="reading-order" id="reading-order" aria-label="七个源码文件对应的中文文档">
+        <thead>
+          <tr><th scope="col" aria-label="顺序">§</th><th scope="col">本书章节</th><th scope="col">源文件</th><th scope="col">行数</th></tr>
+        </thead>
+        <tbody>
+          {% for lesson, path, lines, chapter in [
+            ("事件就是接口约定", "tau_agent/events.py", "87", "internals/design-principles/#events-are-the-contract"),
+            ("模型响应如何变成事件", "tau_ai/_provider_events.py", "93", "internals/architecture/#tau_ai"),
+            ("工具就是带类型的普通函数", "tau_agent/tools.py", "118", "internals/design-principles/#tools-are-ordinary-typed-functions"),
+            ("智能体循环", "tau_agent/loop.py", "376", "internals/agent-loop/#what-the-loop-does"),
+            ("驱动循环的智能体核心", "tau_agent/harness.py", "259", "internals/architecture/#tau_agent"),
+            ("会话如何存到磁盘", "tau_agent/session/jsonl.py", "171", "guides/sessions/#where-sessions-live"),
+            ("内置工具", "tau_coding/tools.py", "1,218", "reference/tools/")
+          ] %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <th scope="row"><a href="{{ chapter | url }}">{{ lesson }}</a></th>
+            <td><code>{% for part in path.split("/") %}{{ part }}{% if not loop.last %}/<wbr>{% endif %}{% endfor %}</code></td>
+            <td>{{ lines }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endcall %}
     {{ sketch(8, "pi-and-tau", "从半圈到整圈",
       "π 是半圈，τ 是一整圈。Tau 沿用 Pi 对循环、环境和界面的划分，以 Python 重新实现。",
       "为什么叫 Tau？", "https://twotimespi.dev/why-tau/") }}

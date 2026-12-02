@@ -3,50 +3,41 @@
   --md-text-font: "DM Sans", "Segoe UI", "PingFang SC", "Microsoft YaHei";
   --md-code-font: "Cascadia Code", "SFMono-Regular", Consolas;
 }
-[data-md-color-scheme="default"] {
+body[data-md-color-scheme="default"] {
   color-scheme:light;
-  --md-default-bg-color:#f7fbff; --md-default-fg-color:#233952;
-  --md-default-fg-color--light:#4a6580; --md-default-fg-color--lighter:#647d92;
-  --md-primary-fg-color:#e6f3ff; --md-primary-bg-color:#193c60;
-  --md-accent-fg-color:#1769a6; --md-typeset-a-color:#155e95;
-  --md-code-bg-color:#edf4fb; --md-code-fg-color:#284b70; --md-code-hl-string-color:#246995;
-  --line:#d0e2f1; --surface:#eef6ff; --tone:#dceeff; --muted:#506b84;
-  --head:#173d63; --paper:#fff; --nav-active:#ddecfc;
-  --logo-bg:#c7e6ff; --logo-ink:#124b7c; --diagram-ink:#436780; --diagram-accent:#126cb5;
-  --diagram-wash:#cbe6ff; --md-footer-bg-color:#214d73; --md-footer-bg-color--dark:#163755;
+  --syntax-string:#50633b; --syntax-number:#865120; --syntax-comment:#67635b;
+  --paper:#fdfcf8; --surface:#f4f1e8; --line:#d4d4d4;
+  --head:#111; --muted:#5e5e5e; --diagram-accent:#c2402a;
+  --diagram-wash:rgba(194,64,42,.12); --tone:#f4eee5; --nav-active:#f4e6de;
 }
-[data-md-color-scheme="slate"] {
+body[data-md-color-scheme="slate"] {
   color-scheme:dark;
-  --md-default-bg-color:#0e1926; --md-default-fg-color:#d7e6f5;
-  --md-default-fg-color--light:#adc4d9; --md-default-fg-color--lighter:#91abc2;
-  --md-primary-fg-color:#15293d; --md-primary-bg-color:#dceeff;
-  --md-accent-fg-color:#94d0ff; --md-typeset-a-color:#96d1ff;
-  --md-code-bg-color:#1b2d40; --md-code-fg-color:#cfdef0; --md-code-hl-string-color:#a5d6ff;
-  --line:#30475e; --surface:#1a2c3e; --tone:#233f58; --muted:#a6bed1;
-  --head:#e1effd; --paper:#142334; --nav-active:#223e59;
-  --logo-bg:#284f70; --logo-ink:#c2e5ff; --diagram-ink:#b2cbe0; --diagram-accent:#89ccff;
-  --diagram-wash:#244e71; --md-footer-bg-color:#14283c; --md-footer-bg-color--dark:#101f30;
+  --syntax-string:#bfce9a; --syntax-number:#e6b582; --syntax-comment:#aba496;
+  --paper:#151412; --surface:#211f1b; --line:#403d37;
+  --head:#ece7da; --muted:#b4ada0; --diagram-accent:#e4735a;
+  --diagram-wash:rgba(228,115,90,.16); --tone:#2b2722; --nav-active:#362923;
 }
-/* Article reading surfaces use neutral paper and ink, with blue reserved for links and controls. */
-body[data-md-color-scheme="default"]:has(.reading-meta) {
-  --md-default-bg-color:#fff; --md-default-fg-color:#2c3e50;
-  --md-default-fg-color--light:#57606a; --md-default-fg-color--lighter:#646e78;
-  --md-primary-fg-color:#fff; --md-primary-bg-color:#2c3e50;
-  --head:#2c3e50; --muted:#57606a; --line:#d9dee3; --surface:#f6f8fa;
-  --md-code-bg-color:#f3f5f7; --md-code-fg-color:#33475a;
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-default-bg-color:var(--paper); --md-default-fg-color:var(--head);
+  --md-default-fg-color--light:var(--muted); --md-default-fg-color--lighter:var(--muted);
+  --md-primary-fg-color:var(--paper); --md-primary-bg-color:var(--head);
+  --md-primary-bg-color--light:var(--muted); --md-typeset-a-color:var(--head);
+  --md-accent-fg-color:var(--diagram-accent); --md-code-bg-color:var(--surface); --md-code-fg-color:var(--head);
+  --md-footer-bg-color:var(--surface); --md-footer-bg-color--dark:var(--paper);
+  --md-footer-fg-color:var(--head); --md-footer-fg-color--light:var(--muted); --md-footer-fg-color--lighter:var(--muted);
+  --md-accent-fg-color--transparent:var(--diagram-wash);
+  --md-code-hl-keyword-color:var(--diagram-accent); --md-code-hl-function-color:var(--md-default-fg-color);
+  --md-code-hl-string-color:var(--syntax-string); --md-code-hl-number-color:var(--syntax-number);
+  --md-code-hl-constant-color:var(--syntax-number); --md-code-hl-special-color:var(--diagram-accent);
+  --md-code-hl-comment-color:var(--syntax-comment); --md-code-hl-operator-color:var(--muted);
+  --md-code-hl-punctuation-color:var(--muted); --md-typeset-table-color:var(--line);
+  --logo-bg:transparent; --logo-ink:var(--head); --diagram-ink:var(--head);
 }
-body[data-md-color-scheme="slate"]:has(.reading-meta) {
-  --md-default-bg-color:#000; --md-default-fg-color:#e6edf3;
-  --md-default-fg-color--light:#afb6be; --md-default-fg-color--lighter:#959da6;
-  --md-primary-fg-color:#000; --md-primary-bg-color:#e6edf3;
-  --head:#f1f3f5; --muted:#adb4bb; --line:#34383c; --surface:#151617;
-  --md-code-bg-color:#181a1c; --md-code-fg-color:#dee2e7;
-  --md-footer-bg-color:#111; --md-footer-bg-color--dark:#080808;
-}
+::selection {background:var(--diagram-accent); color:var(--paper)}
 body {font-family:var(--md-text-font),sans-serif; -webkit-font-smoothing:antialiased}
 .md-grid {max-width:68rem}
 .md-header {border-bottom:1px solid var(--line);box-shadow:none}
-.md-header--shadow {box-shadow:0 1px 9px #0b31500d}
+.md-header--shadow {box-shadow:0 1px 9px rgb(0 0 0 / 5%)}
 .md-header__inner {min-height:3rem}
 .md-header__title {font-size:.95rem;letter-spacing:.01em}
 .md-header__topic:first-child {font-weight:720}
@@ -82,6 +73,10 @@ body {font-family:var(--md-text-font),sans-serif; -webkit-font-smoothing:antiali
 .md-typeset .admonition {font-size:.8rem;border-radius:.35rem}
 .reading-meta {display:flex;align-items:center;justify-content:space-between;padding-bottom:.55rem;border-bottom:1px solid var(--line);margin:0 0 1rem;font-size:.72rem;font-weight:650;color:var(--muted)}
 .reading-meta a {font-weight:500}
+.md-content__inner:has(.reading-meta) a:not(.headerlink,.md-content__button) {
+  text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em;
+}
+.md-content__inner:has(.reading-meta) a:is(:hover,:focus-visible) {color:var(--diagram-accent)}
 .md-content__inner:has(.book-home) {padding-top:0;margin-top:0}
 .book-home {max-width:59rem;margin:0 auto 2.6rem}
 /* This opening figure is the four-stage loop from the Tau homepage, Fig. 1. */

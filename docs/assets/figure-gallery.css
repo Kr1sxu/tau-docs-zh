@@ -5,28 +5,6 @@
   font-display: swap;
 }
 
-/* Paper, ink and red pencil from the Tau homepage. This stylesheet is loaded only by the book homepage. */
-body[data-md-color-scheme="default"] {
-  --paper:#fdfcf8; --surface:#f4f1e8; --line:#d4d4d4;
-  --head:#111; --muted:#5e5e5e; --diagram-accent:#c2402a;
-  --diagram-wash:rgba(194,64,42,.12); --tone:#f4eee5; --nav-active:#f4e6de;
-}
-body[data-md-color-scheme="slate"] {
-  --paper:#151412; --surface:#211f1b; --line:#403d37;
-  --head:#ece7da; --muted:#b4ada0; --diagram-accent:#e4735a;
-  --diagram-wash:rgba(228,115,90,.16); --tone:#2b2722; --nav-active:#362923;
-}
-body[data-md-color-scheme][data-md-color-primary] {
-  --md-default-bg-color:var(--paper); --md-default-fg-color:var(--head);
-  --md-default-fg-color--light:var(--muted); --md-default-fg-color--lighter:var(--muted);
-  --md-primary-fg-color:var(--paper); --md-primary-bg-color:var(--head);
-  --md-primary-bg-color--light:var(--muted); --md-typeset-a-color:var(--head);
-  --md-accent-fg-color:var(--diagram-accent); --md-code-bg-color:var(--surface); --md-code-fg-color:var(--head);
-  --md-footer-bg-color:var(--surface); --md-footer-bg-color--dark:var(--paper);
-  --md-footer-fg-color:var(--head); --md-footer-fg-color--light:var(--muted); --md-footer-fg-color--lighter:var(--muted);
-  --logo-bg:transparent; --logo-ink:var(--head); --diagram-ink:var(--head);
-}
-.book-home ::selection {background:var(--diagram-accent); color:var(--paper)}
 .book-home .directory-icon,.book-home .figure-number {color:var(--diagram-accent)}
 .md-typeset .book-home a {color:var(--head)}
 .book-home .loop-control {color:var(--head)}
@@ -62,6 +40,28 @@ body[data-md-color-scheme][data-md-color-primary] {
 .md-typeset .book-sketch.paired {grid-column:span 1; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start}
 .book-sketch.paired svg {max-width:22rem}
 .sketch-pan-hint {display:none}
+
+.reading-order {
+  grid-column:1 / -1; width:100%; border-collapse:collapse; scroll-margin-top:4rem;
+  border-block:1px solid var(--head); color:var(--head); font-size:.83rem; line-height:1.5;
+}
+.reading-order :is(td,th) {padding:.5rem .6rem; text-align:start; vertical-align:middle}
+.reading-order thead {border-bottom:1px solid var(--head)}
+.reading-order thead th {font-size:.67rem; font-weight:600; letter-spacing:.06em}
+.reading-order tbody tr + tr {border-top:1px solid var(--line)}
+.reading-order tbody th {font-weight:550}
+.reading-order :is(td,th):first-child {width:1%; padding-inline-start:0}
+.reading-order :is(td,th):last-child {width:1%; padding-inline-end:0; text-align:end; white-space:nowrap; font-variant-numeric:tabular-nums}
+.reading-order a {text-decoration:underline; text-underline-offset:.18em}
+.reading-order code {padding:0; background:transparent; font-size:.82em}
+@media (max-width:34em) {
+  .reading-order {table-layout:fixed; font-size:.73rem}
+  .reading-order :is(td,th) {padding:.46rem .25rem}
+  .reading-order thead th:nth-child(1) {width:6%}
+  .reading-order thead th:nth-child(2) {width:33%}
+  .reading-order thead th:nth-child(3) {width:45%}
+  .reading-order thead th:nth-child(4) {width:16%}
+}
 
 /* SVG geometry and lettering follow Tau's original hand-drawn figures. */
 .book-sketch .ink path {
