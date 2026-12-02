@@ -1,0 +1,35 @@
+<svg viewBox="0 70 960 210" role="img" aria-label="七个源文件的阅读顺序">
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <path d="M30 126 S 40 120, 80 120 S 173 150, 213 150 S 306 120, 346 120 S 439 150, 479 150 S 572 120, 612 120 S 705 150, 745 150 S 838 120, 878 120 S 940 130, 940 128" />
+    <circle cx="80" cy="120" r="8.2" />
+    <text x="80" y="99.76028224859598" class="hand big">1</text>
+    <text x="80" y="176.23971775140402" class="hand soft">87 lines</text>
+    <circle cx="213" cy="150" r="8.4" />
+    <text x="213" y="129.61652238136685" class="hand big">2</text>
+    <text x="213" y="206.38347761863315" class="hand soft">93 lines</text>
+    <circle cx="346" cy="120" r="8.9" />
+    <text x="346" y="99.06237250399991" class="hand big">3</text>
+    <text x="346" y="176.9376274960001" class="hand soft">118 lines</text>
+    <circle cx="479" cy="150" r="12.8" />
+    <text x="479" y="125.18603662287941" class="hand big">4</text>
+    <text x="479" y="210.8139633771206" class="hand soft">376 lines</text>
+    <circle cx="612" cy="120" r="11.3" />
+    <text x="612" y="96.6847832093495" class="hand big">5</text>
+    <text x="612" y="179.31521679065048" class="hand soft">259 lines</text>
+    <circle cx="745" cy="150" r="9.9" />
+    <text x="745" y="128.05604689517182" class="hand big">6</text>
+    <text x="745" y="207.94395310482818" class="hand soft">171 lines</text>
+    <circle cx="878" cy="120" r="19.9" />
+    <text x="878" y="88.1364287576226" class="hand big">7</text>
+    <text x="878" y="187.86357124237742" class="hand soft">1,218 lines</text>
+    <text x="936" y="262" class="hand soft end">≈ 2,300 lines in all — about an afternoon.</text>
+    <text x="30" y="262" class="hand soft start">circle size ∝ √lines</text>
+  </g>
+  <text x="80" y="152.23971775140402" class="code sm">events.py</text>
+  <text x="213" y="182.38347761863315" class="code sm">_provider_events.py</text>
+  <text x="346" y="152.9376274960001" class="code sm">tools.py</text>
+  <text x="479" y="186.8139633771206" class="code sm">loop.py</text>
+  <text x="612" y="155.31521679065048" class="code sm">harness.py</text>
+  <text x="745" y="183.94395310482818" class="code sm">jsonl.py</text>
+  <text x="878" y="163.86357124237742" class="code sm">tools.py</text>
+</svg>

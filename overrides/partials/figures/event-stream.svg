@@ -1,0 +1,48 @@
+<svg viewBox="0 0 960 490" role="img" aria-label="一次运行中各层产生的事件">
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <path class="lane" d="M24 96 C 300 94, 620 97, 936 95" />
+    <path class="pill" d="M235 81 L 365 80 L 366 110 L 236 111 Z" />
+    <path class="pill" d="M585 81 L 715 80 L 716 110 L 586 111 Z" />
+    <path class="pill" d="M794 81 L 916 80 L 917 110 L 795 111 Z" />
+    <path class="lane" d="M24 236 C 300 234, 620 237, 936 235" />
+    <path class="pill" d="M185 221 L 315 220 L 316 250 L 186 251 Z" />
+    <path class="pill" d="M382 221 L 558 220 L 559 250 L 383 251 Z" />
+    <path class="pill" d="M610 221 L 770 220 L 771 250 L 611 251 Z" />
+    <path class="pill" d="M824 221 L 906 220 L 907 250 L 825 251 Z" />
+    <path class="lane" d="M24 376 C 300 374, 620 377, 936 375" />
+    <path class="pill" d="M105 361 L 235 360 L 236 390 L 106 391 Z" />
+    <path class="pill" d="M271 361 L 369 360 L 370 390 L 272 391 Z" />
+    <path class="pill" d="M400 361 L 490 360 L 491 390 L 401 391 Z" />
+    <path class="pill" d="M523 361 L 637 360 L 638 390 L 524 391 Z" />
+    <path class="flow" d="M322 358 C 312 320, 270 290, 256 254" marker-end="url(#tau-sketch-ah)" />
+    <path class="flow" d="M446 358 C 448 320, 462 290, 466 254" marker-end="url(#tau-sketch-ah)" />
+    <path class="flow" d="M252 216 C 262 170, 290 140, 298 114" marker-end="url(#tau-sketch-ah)" />
+    <path class="flow" d="M688 216 C 680 170, 660 140, 652 114" marker-end="url(#tau-sketch-ah)" />
+    <path class="flow" d="M866 216 C 864 170, 858 140, 856 114" marker-end="url(#tau-sketch-ah)" />
+    <text x="24" y="61" class="hand big start">tau_coding</text>
+    <text x="156" y="61" class="hand soft start">the app</text>
+    <text x="24" y="201" class="hand big start">tau_agent</text>
+    <text x="144" y="201" class="hand soft start">the loop</text>
+    <text x="24" y="341" class="hand big start">tau_ai</text>
+    <text x="108" y="341" class="hand soft start">the model</text>
+    <text x="292" y="306" class="hand soft end">became text</text>
+    <text x="474" y="306" class="hand soft start">run read(README)</text>
+    <text x="290" y="160" class="hand soft start">saved</text>
+    <text x="676" y="160" class="hand soft end">saved</text>
+    <path class="axis" d="M30 452 C 300 450, 640 454, 930 451" marker-end="url(#tau-sketch-ah)" />
+    <text x="936" y="476" class="hand soft end">time</text>
+    <text x="24" y="478" class="hand soft start">prompt: “fix the typo in README”</text>
+    <text x="936" y="26" class="hand soft end">the TUI and session.jsonl listen up here ↑</text>
+  </g>
+  <text x="300" y="99.5" class="code">entry_appended</text>
+  <text x="650" y="99.5" class="code">entry_appended</text>
+  <text x="855" y="99.5" class="code">agent_settled</text>
+  <text x="250" y="239.5" class="code">message_update</text>
+  <text x="470" y="239.5" class="code">tool_execution_start</text>
+  <text x="690" y="239.5" class="code">tool_execution_end</text>
+  <text x="865" y="239.5" class="code">turn_end</text>
+  <text x="170" y="379.5" class="code">response_start</text>
+  <text x="320" y="379.5" class="code">text_delta</text>
+  <text x="445" y="379.5" class="code">tool_call</text>
+  <text x="580" y="379.5" class="code">response_end</text>
+</svg>

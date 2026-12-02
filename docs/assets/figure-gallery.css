@@ -1,0 +1,108 @@
+@font-face {
+  font-family: "Caveat";
+  src: url("fonts/caveat-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Paper, ink and red pencil from the Tau homepage. This stylesheet is loaded only by the book homepage. */
+body[data-md-color-scheme="default"] {
+  --paper:#fdfcf8; --surface:#f4f1e8; --line:#d4d4d4;
+  --head:#111; --muted:#5e5e5e; --diagram-accent:#c2402a;
+  --diagram-wash:rgba(194,64,42,.12); --tone:#f4eee5; --nav-active:#f4e6de;
+}
+body[data-md-color-scheme="slate"] {
+  --paper:#151412; --surface:#211f1b; --line:#403d37;
+  --head:#ece7da; --muted:#b4ada0; --diagram-accent:#e4735a;
+  --diagram-wash:rgba(228,115,90,.16); --tone:#2b2722; --nav-active:#362923;
+}
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-default-bg-color:var(--paper); --md-default-fg-color:var(--head);
+  --md-default-fg-color--light:var(--muted); --md-default-fg-color--lighter:var(--muted);
+  --md-primary-fg-color:var(--paper); --md-primary-bg-color:var(--head);
+  --md-primary-bg-color--light:var(--muted); --md-typeset-a-color:var(--head);
+  --md-accent-fg-color:var(--diagram-accent); --md-code-bg-color:var(--surface); --md-code-fg-color:var(--head);
+  --md-footer-bg-color:var(--surface); --md-footer-bg-color--dark:var(--paper);
+  --md-footer-fg-color:var(--head); --md-footer-fg-color--light:var(--muted); --md-footer-fg-color--lighter:var(--muted);
+  --logo-bg:transparent; --logo-ink:var(--head); --diagram-ink:var(--head);
+}
+.book-home ::selection {background:var(--diagram-accent); color:var(--paper)}
+.book-home .directory-icon,.book-home .figure-number {color:var(--diagram-accent)}
+.md-typeset .book-home a {color:var(--head)}
+.book-home .loop-control {color:var(--head)}
+.md-typeset .book-home a:hover,.md-typeset .book-home a:focus-visible {color:var(--diagram-accent)}
+.book-home .loop-name {font:600 25px "Caveat","Segoe Print",cursive}
+.book-home .loop-stop:not(.is-active) .loop-name {fill:var(--muted)}
+.book-home .loop-stop.is-active .loop-name {fill:var(--head)}
+.book-home .contents-title {border-color:var(--head)}
+
+.book-home .section-link {
+  margin-inline-start: auto;
+  font-size: .74rem;
+  font-weight: 550;
+}
+.figure-gallery {margin-block: 2.6rem 1.2rem; scroll-margin-top: 4rem}
+.figure-gallery .contents-title {margin-bottom: 0}
+.sketch-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap: 2rem}
+.md-typeset .book-sketch {
+  display:grid; grid-column:1 / -1; grid-template-columns:minmax(9rem, .78fr) minmax(0, 2.6fr);
+  align-items:center; gap:1.25rem; min-width:0; margin:0; padding:1.75rem 0;
+  border-bottom:1px solid var(--line); scroll-margin-top:4rem;
+}
+.md-typeset .book-sketch figcaption {
+  display:block; max-width:none; margin:0; text-align:start; font-style:normal;
+}
+.figure-number {font: 600 .7rem/1.4 var(--md-code-font),monospace; color:var(--md-typeset-a-color)}
+.md-typeset .book-sketch h3 {font-size:1.17rem; margin:.35rem 0 .45rem}
+.md-typeset .book-sketch p {font-size:.82rem; line-height:1.8; color:var(--muted); margin:.4rem 0 .65rem}
+.book-sketch figcaption a {font-size:.74rem; text-decoration:underline; text-underline-offset:.17em}
+.sketch-viewport {min-width:0; overflow-x:auto; scrollbar-width:thin; overscroll-behavior-x:contain}
+.book-sketch svg {color:var(--diagram-ink); display:block; width:100%; max-width:25rem; height:auto; margin-inline:auto}
+.book-sketch.wide svg {max-width:48rem}
+.md-typeset .book-sketch.paired {grid-column:span 1; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start}
+.book-sketch.paired svg {max-width:22rem}
+.sketch-pan-hint {display:none}
+
+/* SVG geometry and lettering follow Tau's original hand-drawn figures. */
+.book-sketch .ink path {
+  fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+}
+.book-sketch .ink .lane {stroke:var(--muted); stroke-width:1.2}
+.book-sketch .ink .pill, .book-sketch .ink circle {fill:var(--md-default-bg-color)}
+.book-sketch .ink circle {stroke:currentColor; stroke-width:1.6}
+.book-sketch .ink .flow {stroke:var(--diagram-accent); stroke-dasharray:5 5; stroke-width:1.3}
+.book-sketch .dot {fill:var(--head)}
+.book-sketch .hand {font:500 22px "Caveat","Segoe Print",cursive; fill:var(--head); text-anchor:middle}
+.book-sketch .hand.big {font-size:27px; font-weight:600}
+.book-sketch .hand.soft {font-size:20px; fill:var(--diagram-accent)}
+.book-sketch .code {font:13px var(--md-code-font),monospace; fill:var(--head); text-anchor:middle; font-variant-ligatures:none}
+.book-sketch .code.sm {font-size:12px}
+.book-sketch .angle {font:italic 17px Georgia,serif; fill:var(--muted)}
+.book-sketch text.start {text-anchor:start}
+.book-sketch text.end {text-anchor:end}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .book-sketch .draw-stroke {stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset .5s ease-in-out var(--draw-delay)}
+  .book-sketch.is-pending .draw-stroke {stroke-dashoffset:1}
+  .book-sketch.is-pending :is(.draw-stroke,.fade-mark) {transition:none}
+  .book-sketch .fade-mark {transition:opacity .4s ease calc(var(--draw-delay) + 250ms)}
+  .book-sketch.is-pending .fade-mark {opacity:0}
+  .book-sketch .hide-arrow {marker-end:none}
+}
+@media (max-width:56em) {
+  .md-typeset .book-sketch.wide {grid-template-columns:minmax(0,1fr)}
+  .book-sketch.wide svg {min-width:36rem}
+}
+@media (max-width:46em) {
+  .sketch-grid {display:block}
+  .md-typeset .book-sketch {grid-template-columns:minmax(0,1fr); gap:.7rem; padding:1.2rem 0}
+  .book-sketch.wide svg {min-width:37rem}
+}
+@media (max-width:48em) {
+  .book-sketch.wide .sketch-pan-hint {display:block; font-size:.68rem; color:var(--muted)}
+}
+@media print {
+  .md-typeset .book-sketch {break-inside:avoid; display:block}
+  .book-sketch.wide svg {min-width:0}
+  .sketch-pan-hint,.section-link {display:none!important}
+}

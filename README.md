@@ -18,4 +18,4 @@ uv run --with-requirements requirements.txt mkdocs serve
 uv run --with-requirements requirements.txt mkdocs build --strict
 ```
 
-推送到 `main` 后，GitHub Actions 会构建并将网站发布到 GitHub Pages。原英文文档采用 [MIT 许可证](LICENSE)。
+推送到 `main` 后，GitHub Actions 会构建并将网站发布到 GitHub Pages。英文文档和首页图解源于 [Tau](https://twotimespi.dev/)，采用 [MIT 许可证](LICENSE)。图内手写字使用 [Caveat（SIL Open Font License）](docs/assets/fonts/Caveat-LICENSE.txt)。

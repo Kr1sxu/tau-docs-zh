@@ -1,4 +1,9 @@
 {% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/home-tau.svg' | url }}">
+  <link rel="stylesheet" href="{{ 'assets/figure-gallery.css' | url }}">
+{% endblock %}
 {% block content %}
 {% set sections = [
   ("tau-use-tau", "Use Tau", "material/book-open-page-variant-outline"),
@@ -10,7 +15,7 @@
   <h1 class="loop-page-title">{{ config.site_name }}</h1>
   {% include "partials/agent-loop.html" %}
   <section class="book-index" aria-labelledby="contents-title">
-    <div class="contents-title"><h2 id="contents-title">全书目录</h2><span>4 个栏目 · 22 篇</span></div>
+    <div class="contents-title"><h2 id="contents-title">全书目录</h2><span>4 个栏目 · 22 篇</span><a class="section-link" href="#figures">浏览图解</a></div>
     <div class="directory-grid">
     {% for section in nav.items if section.is_section %}
       {% set info = sections[loop.index0] %}
@@ -23,5 +28,6 @@
     {% endfor %}
     </div>
   </section>
+  {% include "partials/figure-gallery.html" %}
 </div>
 {% endblock %}

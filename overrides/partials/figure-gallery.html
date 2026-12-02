@@ -1,0 +1,44 @@
+{% macro sketch(number, file, title, summary, link_text, link, size="") %}
+<figure class="book-sketch {{ size }}" id="fig-{{ number }}" aria-labelledby="fig-{{ number }}-title">
+  <figcaption>
+    <span class="figure-number">图 {{ number }}</span>
+    <h3 id="fig-{{ number }}-title">{{ title }}</h3>
+    <p>{{ summary }}</p>
+    <a href="{{ link | url }}">{{ link_text }}</a>
+  </figcaption>
+  <div class="sketch-viewport"{% if size == "wide" %} tabindex="0" role="region" aria-label="{{ title }}，可横向滚动"{% endif %}>
+    {% include "partials/figures/" ~ file ~ ".svg" %}
+  </div>
+  {% if size == "wide" %}<span class="sketch-pan-hint">横向滑动可查看全图</span>{% endif %}
+</figure>
+{% endmacro %}
+<section class="figure-gallery" id="figures" aria-labelledby="figures-title">
+  <div class="contents-title">
+    <h2 id="figures-title">图解 Tau</h2>
+    <a class="section-link" href="https://twotimespi.dev/">官网原图</a>
+  </div>
+  <div class="sketch-grid">
+    {{ sketch(2, "agent-loop", "智能体如何完成一轮工作",
+      "模型收到提示后可以直接回答，也可以请求工具。工具结果写回对话，供下一次模型调用使用。",
+      "智能体循环与事件", "internals/agent-loop/") }}
+    {{ sketch(3, "layers", "三个包，各管一层",
+      "从内向外读：tau_ai 对接模型，tau_agent 管理循环，tau_coding 把两者接到文件、终端与会话上。",
+      "架构概览", "internals/architecture/", "wide") }}
+    {{ sketch(4, "event-stream", "一次运行展开成事件流",
+      "横向是时间，纵向是三个软件层。沿虚线向上看，一个模型事件如何变成工具调用，再成为会话记录。",
+      "阅读事件流", "internals/agent-loop/#event-first-design", "wide") }}
+    {{ sketch(5, "tool", "工具的两面",
+      "一侧是模型可见的名称、描述与参数，另一侧是实际执行的函数和返回结果。",
+      "内置工具", "reference/tools/", "paired") }}
+    {{ sketch(6, "frontend", "前端怎样呈现事件",
+      "左边是会话发出的事件，右边是屏幕上的文字和工具状态。前端决定每个事件怎么显示。",
+      "构建自己的前端", "internals/custom-frontend/", "paired") }}
+    {{ sketch(7, "reading-route", "从七个文件读懂 Tau",
+      "沿路线从左到右，依次读事件、模型适配、工具、循环、运行时、会话存储和真实工具。圆点越大，文件越长。",
+      "查看官网源码阅读顺序", "https://twotimespi.dev/#syllabus", "wide") }}
+    {{ sketch(8, "pi-and-tau", "从半圈到整圈",
+      "π 是半圈，τ 是一整圈。Tau 沿用 Pi 对循环、环境和界面的划分，以 Python 重新实现。",
+      "为什么叫 Tau？", "https://twotimespi.dev/why-tau/") }}
+  </div>
+</section>
+<script defer src="{{ 'assets/figure-gallery.js' | url }}"></script>

@@ -1,0 +1,19 @@
+<svg viewBox="0 0 480 430" role="img" aria-label="从 Pi 的半圈到 Tau 的整圈">
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <path class="flow" d="M371 190 A 132 130 0 0 0 112 184" marker-end="url(#tau-sketch-ah)" />
+    <path d="M110 218 A 132 130 0 0 0 368 224" marker-end="url(#tau-sketch-ah)" />
+    <text x="240" y="44" class="hand big">Pi</text>
+    <text x="240" y="66" class="hand soft">half a turn · TypeScript</text>
+    <text x="240" y="384" class="hand big">Tau</text>
+    <text x="240" y="408" class="hand soft">the whole turn · Python, with notes</text>
+    <text x="240" y="140" class="hand soft">same three parts</text>
+    <text x="240" y="178" class="hand">the loop</text>
+    <text x="240" y="212" class="hand">the machine</text>
+    <text x="240" y="246" class="hand">the screen</text>
+  </g>
+  <circle class="dot" cx="372" cy="204" r="4" />
+  <circle class="dot" cx="108" cy="203" r="4" />
+  <text x="386" y="209" class="angle">0</text>
+  <text x="94" y="209" class="angle end">π</text>
+  <text x="386" y="236" class="angle">τ = 2π</text>
+</svg>

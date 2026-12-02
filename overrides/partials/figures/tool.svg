@@ -1,0 +1,25 @@
+<svg viewBox="0 0 480 440" role="img" aria-label="工具声明、执行与结果">
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <path d="M40 62 L 440 60 L 442 300 L 38 298 Z" />
+    <path class="flow" d="M240 72 C 242 150, 238 220, 240 290" />
+    <text x="140" y="34" class="hand big">model</text>
+    <path d="M140 62 C 141 56, 139 50, 140 44" marker-end="url(#tau-sketch-ah)" />
+    <path d="M178 26 C 250 6, 330 14, 344 56" marker-end="url(#tau-sketch-ah)" />
+    <text x="352" y="30" class="hand soft start">calls it</text>
+    <text x="140" y="96" class="hand soft">the model sees</text>
+    <text x="340" y="96" class="hand soft">your code runs</text>
+    <path d="M340 160 C 342 182, 338 202, 340 222" marker-end="url(#tau-sketch-ah)" />
+    <path d="M340 302 C 342 330, 338 350, 340 370" marker-end="url(#tau-sketch-ah)" />
+    <text x="340" y="428" class="hand soft">back into the transcript</text>
+  </g>
+  <text x="58" y="140" class="code sm start">name="hello"</text>
+  <text x="58" y="170" class="code sm start">description=</text>
+  <text x="70" y="190" class="code sm start">"Greet someone…"</text>
+  <text x="58" y="222" class="code sm start">parameters={</text>
+  <text x="70" y="242" class="code sm start">"who": string</text>
+  <text x="58" y="262" class="code sm start">}</text>
+  <text x="340" y="148" class="code sm">_run_hello(args)</text>
+  <text x="340" y="244" class="code sm">AgentToolResult</text>
+  <text x="58" y="326" class="code start">AgentTool</text>
+  <text x="340" y="396" class="code">"Hello, Ada!"</text>
+</svg>

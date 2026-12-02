@@ -1,0 +1,33 @@
+<svg viewBox="0 0 520 420" role="img" aria-label="智能体循环的分支与反馈">
+  <defs>
+    <filter id="tau-sketch-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="3.2" />
+    </filter>
+    <marker id="tau-sketch-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+    </marker>
+  </defs>
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <text x="300" y="26" class="hand">your prompt</text>
+    <path d="M300 34 C 302 46, 298 54, 300 66" marker-end="url(#tau-sketch-ah)" />
+    <path d="M222 72 L 380 70 L 382 124 L 220 126 Z" />
+    <text x="300" y="106" class="hand big">model</text>
+    <text x="312" y="152" class="hand soft start">streams events</text>
+    <path d="M301 128 C 299 142, 302 152, 300 164" marker-end="url(#tau-sketch-ah)" />
+    <path d="M300 168 L 372 212 L 300 256 L 228 212 Z" />
+    <text x="300" y="218" class="hand">tool calls?</text>
+    <path d="M374 212 C 400 210, 420 214, 440 212" marker-end="url(#tau-sketch-ah)" />
+    <text x="404" y="200" class="hand soft">no</text>
+    <text x="482" y="218" class="hand big">answer</text>
+    <path d="M448 232 C 470 236, 496 234, 514 230" />
+    <path d="M300 258 C 302 272, 298 284, 300 296" marker-end="url(#tau-sketch-ah)" />
+    <text x="312" y="284" class="hand soft start">yes</text>
+    <path d="M220 300 L 382 302 L 380 356 L 222 354 Z" />
+    <text x="300" y="334" class="hand big">run tools</text>
+    <text x="300" y="384" class="hand soft">read · edit · bash</text>
+    <path d="M218 328 C 120 332, 92 300, 94 210 C 96 120, 130 96, 216 98" marker-end="url(#tau-sketch-ah)" />
+    <text x="70" y="206" class="hand" transform="rotate(-90 70 206)">append result</text>
+  </g>
+  <text x="300" y="412" class="hand soft">repeat until the model stops asking.</text>
+</svg>

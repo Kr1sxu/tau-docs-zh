@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <style>
+    .paper{fill:#fdfcf8}.ink{fill:#111}
+    @media(prefers-color-scheme:dark){.paper{fill:#151412}.ink{fill:#ece7da}}
+  </style>
+  <rect class="paper" width="48" height="48" rx="9"/>
+  <text class="ink" x="23" y="35" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-style="italic">τ</text>
+</svg>

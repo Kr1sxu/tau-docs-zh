@@ -1,0 +1,31 @@
+<svg viewBox="0 0 480 440" role="img" aria-label="前端怎样呈现会话事件">
+  <g class="ink" filter="url(#tau-sketch-rough)">
+    <text x="108" y="30" class="hand soft">session.prompt(…)</text>
+    <text x="350" y="30" class="hand soft">your screen</text>
+    <path d="M236 56 L 462 54 L 464 372 L 234 370 Z" />
+    <path d="M236 76 L 462 75" />
+    <path class="pill" d="M49 57 L 167 56 L 168 83 L 50 84 Z" />
+    <path class="flow" d="M170 70 C 200 72, 215 94, 240 95" marker-end="url(#tau-sketch-ah)" />
+    <path class="pill" d="M49 105 L 167 104 L 168 131 L 50 132 Z" />
+    <path class="flow" d="M170 118 C 200 120, 215 94, 240 95" marker-end="url(#tau-sketch-ah)" />
+    <path class="pill" d="M27 153 L 189 152 L 190 179 L 28 180 Z" />
+    <path class="flow" d="M192 166 C 200 168, 215 184, 240 185" marker-end="url(#tau-sketch-ah)" />
+    <path class="pill" d="M34 201 L 182 200 L 183 227 L 35 228 Z" />
+    <path class="flow" d="M185 214 C 200 216, 215 184, 240 185" marker-end="url(#tau-sketch-ah)" />
+    <path class="pill" d="M49 249 L 167 248 L 168 275 L 50 276 Z" />
+    <path class="flow" d="M170 262 C 200 264, 215 274, 240 275" marker-end="url(#tau-sketch-ah)" />
+    <path class="pill" d="M52 297 L 164 296 L 165 323 L 53 324 Z" />
+    <path class="flow" d="M167 310 C 200 312, 215 332, 240 333" marker-end="url(#tau-sketch-ah)" />
+    <text x="240" y="420" class="hand soft">you decide what each event looks like.</text>
+  </g>
+  <text x="108" y="74" class="code sm">message_update</text>
+  <text x="108" y="122" class="code sm">message_update</text>
+  <text x="108" y="170" class="code sm">tool_execution_start</text>
+  <text x="108" y="218" class="code sm">tool_execution_end</text>
+  <text x="108" y="266" class="code sm">message_update</text>
+  <text x="108" y="314" class="code sm">agent_settled</text>
+  <text x="250" y="104" class="code sm start">I'll open the README…</text>
+  <text x="250" y="194" class="code sm start">→ read(README.md) ✓</text>
+  <text x="250" y="284" class="code sm start">Fixed the typo.</text>
+  <text x="250" y="342" class="code sm start">— done —</text>
+</svg>
