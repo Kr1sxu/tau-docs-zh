@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if page.meta.original_url %}
+    <div class="reading-meta">
+      <span>{{ page.parent.title }}</span>
+      <a href="{{ page.meta.original_url }}" hreflang="en">英文原文<span aria-hidden="true"> ↗</span></a>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

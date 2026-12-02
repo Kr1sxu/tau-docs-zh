@@ -1,0 +1,38 @@
+{% extends "main.html" %}
+{% block content %}
+{% set sections = [
+  ("tau-use-tau", "Use Tau", "material/book-open-page-variant-outline"),
+  ("tau-guides", "Guides", "material/compass-outline"),
+  ("tau-reference", "Reference", "material/book-search-outline"),
+  ("tau-internals", "How Tau works", "material/layers-triple-outline")
+] %}
+<div class="book-home">
+  <section class="book-cover" aria-labelledby="book-title">
+    <div class="cover-intro">
+      <h1 id="book-title"><em>Tau</em> 中文手册</h1>
+      <p>在终端里使用 Tau，从第一次编程会话<br class="desktop-break">读到智能体的内部实现。</p>
+      <div class="cover-actions">
+        <a class="read-first" href="{{ 'what-is-tau/' | url }}">开始阅读</a>
+        <a class="read-quick" href="{{ 'quickstart/' | url }}">直接看快速开始</a>
+      </div>
+    </div>
+    <div class="jacket-stage" aria-hidden="true">
+      <div class="jacket"><i class="cover-spine"></i><b>τ</b><i class="orbit orbit-a"></i><i class="orbit orbit-b"></i><i class="orbit orbit-c"></i><i class="orbit orbit-d"></i><i class="orbit orbit-e"></i></div>
+    </div>
+  </section>
+  <section class="book-index" aria-labelledby="contents-title">
+    <div class="contents-title"><h2 id="contents-title">全书目录</h2><span>4 个栏目 · 22 篇</span></div>
+    <div class="directory-grid">
+    {% for section in nav.items if section.is_section %}
+      {% set info = sections[loop.index0] %}
+      <section class="directory-section" id="{{ info[0] }}">
+        <span class="directory-icon" aria-hidden="true">{% include ".icons/" ~ info[2] ~ ".svg" %}</span>
+        <h3>{{ section.title }}</h3>
+        <p lang="en">{{ info[1] }}</p>
+        <ul>{% for item in section.children %}<li><a href="{{ item.url | url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      </section>
+    {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
