@@ -1,4 +1,4 @@
-site_name: Tau 中文手册
+site_name: Tau电子文档
 site_description: 在终端中使用 Tau，了解编程智能体的实现。
 site_url: https://kr1sxu.github.io/tau-docs-zh/
 repo_url: https://github.com/Kr1sxu/tau-docs-zh
@@ -9,7 +9,7 @@ theme:
   language: zh
   custom_dir: overrides
   font: false
-  favicon: assets/favicon.png
+  favicon: assets/tau-blue.png
   icon:
     repo: fontawesome/brands/github
   features:
@@ -53,7 +53,7 @@ extra_css:
 extra:
   generator: false
 nav:
-  - 手册首页: index.md
+  - 文档首页: index.md
   - 使用入门:
       - "Tau 是什么？": what-is-tau.md
       - "快速开始": quickstart.md

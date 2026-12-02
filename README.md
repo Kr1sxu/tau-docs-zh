@@ -1,4 +1,4 @@
-# Tau 中文手册
+# Tau电子文档
 
 [在线阅读](https://kr1sxu.github.io/tau-docs-zh/) · [Tau 英文文档](https://twotimespi.dev/) · [Tau 项目](https://github.com/huggingface/tau)
 

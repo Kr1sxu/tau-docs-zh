@@ -1,0 +1,45 @@
+<figure class="loop-figure" aria-labelledby="loop-caption">
+  <svg viewBox="0 0 450 302" role="img" aria-labelledby="loop-title loop-description">
+    <title id="loop-title">智能体循环</title>
+    <desc id="loop-description">从右侧起逆时针依次经过提示、模型、工具和结果。指针旋转一圈为 τ 弧度。</desc>
+    <defs>
+      <marker id="loop-arrow" viewBox="0 0 9 9" refX="7.3" refY="4.5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M1 1.3 7.3 4.5 1 7.7" />
+      </marker>
+      <path id="quarter-arc" d="M324.62 137.28 A100 100 0 0 0 235.45 46.55" marker-end="url(#loop-arrow)" />
+    </defs>
+    <g class="loop-track">
+      <use href="#quarter-arc"/><use href="#quarter-arc" transform="rotate(-90 225 146)"/>
+      <use href="#quarter-arc" transform="rotate(-180 225 146)"/><use href="#quarter-arc" transform="rotate(-270 225 146)"/>
+    </g>
+    <circle class="loop-sector" cx="225" cy="146" r="15" pathLength="1" stroke-dasharray=".125 1" transform="translate(0 292) scale(1 -1)"/>
+    <line class="loop-pointer" x1="225" y1="146" x2="325" y2="146" transform="rotate(-45 225 146)"/>
+    <circle class="loop-hub" cx="225" cy="146" r="2.6"/>
+    <g class="loop-ticks">
+      <text x="312" y="138" text-anchor="end">0</text><text x="232" y="64">τ/4</text>
+      <text x="136" y="138">τ/2</text><text x="232" y="235">3τ/4</text>
+    </g>
+    <g class="loop-stop is-active" text-anchor="start">
+      <circle cx="325" cy="146" r="4"/><text class="loop-name" x="336" y="148">prompt</text>
+      <text class="loop-event" x="336" y="165">agent_start</text>
+    </g>
+    <g class="loop-stop" text-anchor="middle">
+      <circle cx="225" cy="46" r="4"/><text class="loop-name" x="225" y="16">model</text>
+      <text class="loop-event" x="225" y="33">text_delta</text>
+    </g>
+    <g class="loop-stop" text-anchor="end">
+      <circle cx="125" cy="146" r="4"/><text class="loop-name" x="114" y="148">tool</text>
+      <text class="loop-event" x="114" y="165">tool_call</text>
+    </g>
+    <g class="loop-stop" text-anchor="middle">
+      <circle cx="225" cy="246" r="4"/><text class="loop-name" x="225" y="271">result</text>
+      <text class="loop-event" x="225" y="289">tool_execution_end</text>
+    </g>
+    <text class="loop-angle" x="444" y="290" text-anchor="end">θ = 0.79</text>
+  </svg>
+  <figcaption id="loop-caption">
+    <a href="{{ 'internals/agent-loop/' | url }}">智能体循环</a><span>一圈为 τ 弧度</span>
+    <button type="button" class="loop-control" aria-label="暂停动画" title="暂停动画" hidden></button>
+  </figcaption>
+</figure>
+<script defer src="{{ 'assets/agent-loop.js' | url }}"></script>
