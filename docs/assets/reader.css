@@ -27,6 +27,22 @@
   --logo-bg:#284f70; --logo-ink:#c2e5ff; --diagram-ink:#b2cbe0; --diagram-accent:#89ccff;
   --diagram-wash:#244e71; --md-footer-bg-color:#14283c; --md-footer-bg-color--dark:#101f30;
 }
+/* Article reading surfaces use neutral paper and ink, with blue reserved for links and controls. */
+body[data-md-color-scheme="default"]:has(.reading-meta) {
+  --md-default-bg-color:#fff; --md-default-fg-color:#2c3e50;
+  --md-default-fg-color--light:#57606a; --md-default-fg-color--lighter:#646e78;
+  --md-primary-fg-color:#fff; --md-primary-bg-color:#2c3e50;
+  --head:#2c3e50; --muted:#57606a; --line:#d9dee3; --surface:#f6f8fa;
+  --md-code-bg-color:#f3f5f7; --md-code-fg-color:#33475a;
+}
+body[data-md-color-scheme="slate"]:has(.reading-meta) {
+  --md-default-bg-color:#000; --md-default-fg-color:#e6edf3;
+  --md-default-fg-color--light:#afb6be; --md-default-fg-color--lighter:#959da6;
+  --md-primary-fg-color:#000; --md-primary-bg-color:#e6edf3;
+  --head:#f1f3f5; --muted:#adb4bb; --line:#34383c; --surface:#151617;
+  --md-code-bg-color:#181a1c; --md-code-fg-color:#dee2e7;
+  --md-footer-bg-color:#111; --md-footer-bg-color--dark:#080808;
+}
 body {font-family:var(--md-text-font),sans-serif; -webkit-font-smoothing:antialiased}
 .md-grid {max-width:68rem}
 .md-header {border-bottom:1px solid var(--line);box-shadow:none}
